@@ -1,0 +1,11 @@
+network:
+  version: 2
+  ethernets:
+    @NIC@:
+      dhcp4: false
+      addresses: [@IP@/24]
+      routes:
+        - to: default
+          via: @GW@
+      nameservers:
+        addresses: [@GW@, 1.1.1.1]

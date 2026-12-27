@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<configuration>
+  <property><name>dfs.replication</name><value>2</value></property>
+  <property><name>dfs.namenode.name.dir</name><value>file://@DATA_DIR@/namenode</value></property>
+  <property><name>dfs.datanode.data.dir</name><value>file://@DATA_DIR@/datanode</value></property>
+  <property><name>dfs.namenode.secondary.http-address</name><value>@MASTER_HOST@:9868</value></property>
+</configuration>
