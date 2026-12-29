@@ -30,7 +30,7 @@ check_user() {
 # ---------------------------------------------------------------------------
 cmd_init() {
   check_user
-  local arch file url
+  local arch file urf
   arch="$(dpkg --print-architecture)"
 
   log "Syncing system clock (apt rejects repos if the VM clock is behind)"
