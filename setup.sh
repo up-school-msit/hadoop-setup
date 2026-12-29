@@ -33,6 +33,16 @@ cmd_init() {
   local arch file url
   arch="$(dpkg --print-architecture)"
 
+  log "Syncing system clock (apt rejects repos if the VM clock is behind)"
+  sudo timedatectl set-timezone Asia/Phnom_Penh 2>/dev/null || true
+  sudo timedatectl set-ntp true 2>/dev/null || true
+  sudo systemctl restart systemd-timesyncd 2>/dev/null || true
+  for _ in $(seq 1 30); do
+    [ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = "yes" ] && break
+    sleep 2
+  done
+  date
+
   log "Installing Java 17 and tools"
   sudo apt-get update
   sudo DEBIAN_FRONTEND=noninteractive apt-get upgrade -y
